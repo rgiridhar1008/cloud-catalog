@@ -1,0 +1,23 @@
+{
+  "name": "intelligent-cloud-app-catalog-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/localServer.js",
+    "start": "node src/localServer.js",
+    "seed": "node src/seedSampleData.js",
+    "deploy": "serverless deploy"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.840.0",
+    "@aws-sdk/lib-dynamodb": "^3.840.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "serverless": "^4.18.2"
+  }
+}

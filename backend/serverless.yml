@@ -1,0 +1,74 @@
+service: intelligent-cloud-app-catalog
+
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  region: ap-south-1
+  stage: dev
+  environment:
+    APPLICATIONS_TABLE: Applications
+    AWS_NODEJS_CONNECTION_REUSE_ENABLED: "1"
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+            - dynamodb:GetItem
+            - dynamodb:UpdateItem
+            - dynamodb:DeleteItem
+            - dynamodb:Scan
+          Resource:
+            - arn:aws:dynamodb:${aws:region}:${aws:accountId}:table/Applications
+
+functions:
+  addApp:
+    handler: src/handlers.addApp
+    events:
+      - httpApi:
+          path: /addApp
+          method: post
+  getApps:
+    handler: src/handlers.getApps
+    events:
+      - httpApi:
+          path: /getApps
+          method: get
+  updateApp:
+    handler: src/handlers.updateApp
+    events:
+      - httpApi:
+          path: /updateApp
+          method: put
+  deleteApp:
+    handler: src/handlers.deleteApp
+    events:
+      - httpApi:
+          path: /deleteApp
+          method: delete
+  search:
+    handler: src/handlers.searchApps
+    events:
+      - httpApi:
+          path: /search
+          method: get
+  filter:
+    handler: src/handlers.filterApps
+    events:
+      - httpApi:
+          path: /filter
+          method: get
+  recommend:
+    handler: src/handlers.recommendApps
+    events:
+      - httpApi:
+          path: /recommend
+          method: get
+  analytics:
+    handler: src/handlers.analytics
+    events:
+      - httpApi:
+          path: /analytics
+          method: get
